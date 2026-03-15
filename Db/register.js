@@ -1,8 +1,6 @@
 const mongoose = require('mongoose');
 
 const userSchema = new mongoose.Schema({
-    // Iska naam 'name' rakhein agar frontend se 'name' bhej rahe hain
-    // Ya phir frontend par mapping sahi karein (Neeche dekhein)
     fullName: {
         type: String,
         required: [true, "Full name is required"],
@@ -11,7 +9,7 @@ const userSchema = new mongoose.Schema({
     email: {
         type: String,
         required: [true, "Email is required"],
-        unique: true, // Ek email se do account nahi banenge
+        unique: true, 
         lowercase: true,
         trim: true
     },
@@ -21,7 +19,7 @@ const userSchema = new mongoose.Schema({
         minlength: [6, "Password must be at least 6 characters"]
     },
     phone: {
-        type: String, // Phone hamesha String rakhein kyunki numbers '0' se start hote hain
+        type: String,
         required: [true, "Phone number is required"]
     },
     age: {
@@ -35,8 +33,4 @@ const userSchema = new mongoose.Schema({
     }
 }, { timestamps: true }); 
 
-
 module.exports = mongoose.model('register', userSchema);
-
-
-

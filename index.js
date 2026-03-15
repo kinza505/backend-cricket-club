@@ -2,27 +2,51 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 const Jwt = require('jsonwebtoken');
-const path = require('path');
+require('dotenv').config();
+const dbConfig = require('./Db/config');
 
-require('./Db/config');
+
+// const path = require('path');
+// connection();
 const User = require('./Db/register');
 const Contact = require('./Db/contact');
 const Booking = require('./Db/booking');
 
-require('dotenv').config();
 const app = express();
+
+require('dotenv').config();
+
 const jwtKey = 'stadium';
 app.use(cors());
 app.use(express.json());
-require("dotenv").config();
 
-// Serve frontend dist folder
-app.use(express.static(path.join(__dirname, 'dist')));
+// ✅ 1. Allowed origins
+const allowedOrigins = [
+  "http://localhost:4000",       // local React
+  "http://localhost:5173"     // production URL
+];
 
+// ✅ 2. CORS middleware
+app.use(cors({
+  origin: function(origin, callback){
+    if(!origin) return callback(null, true); // Postman/test ke liye allow
+    if(allowedOrigins.indexOf(origin) === -1){
+      return callback(new Error("CORS blocked this origin"), false);
+    }
+    return callback(null, true);
+  },
+  credentials: true
+}));
 
-app.get('/', (req, res) => {
-  res.send("API working ✅");
+// ✅ 3. Body parser
+app.use(express.json());
+
+// ✅ 4. Routes
+app.get("/", (req, res) => {
+  res.send("Backend working!");
 });
+
+
 
 // REGISTER
 app.post('/register', async (req, res) => {
@@ -150,11 +174,10 @@ app.get('/stadium/admin/bookings', async (req, res) => {
 });
 
 // This will handle all other routes and send index.html
-app.get(/^\/.*/, (req, res) => {
-  res.sendFile(path.join(__dirname, 'dist', 'index.html'));
-});
+
 
 // SERVER LISTEN
-app.listen(4000, () => {
-  console.log('🚀 Server running on port 4000');
+app.listen(process.env.PORT || 4000, () => {
+  console.log(`🚀 Server running on port ${process.env.PORT || 4000}`);
 });
+
