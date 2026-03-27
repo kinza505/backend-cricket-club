@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose'; // 'require' ko 'import' mein badal diya
 
 const userSchema = new mongoose.Schema({
     fullName: { type: String, required: true, trim: true },
@@ -7,4 +7,5 @@ const userSchema = new mongoose.Schema({
     message: { type: String, required: true, trim: true }
 }, { timestamps: true });
 
-module.exports = mongoose.model('contact', userSchema);
+// 'module.exports' ko 'export default' mein badal diya
+export default mongoose.model('contact', userSchema);

@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const userSchema = new mongoose.Schema({
     fullName: {
@@ -33,4 +33,4 @@ const userSchema = new mongoose.Schema({
     }
 }, { timestamps: true }); 
 
-module.exports = mongoose.model('register', userSchema);
+export default mongoose.model('register', userSchema);

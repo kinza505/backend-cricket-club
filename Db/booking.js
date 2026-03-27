@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose"; // 'require' ki jagah 'import'
 
 const bookingSchema = new mongoose.Schema(
   {
@@ -18,4 +18,5 @@ const bookingSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model("Booking", bookingSchema);
+// 'module.exports' ki jagah 'export default' use karein
+export default mongoose.model("Booking", bookingSchema);
