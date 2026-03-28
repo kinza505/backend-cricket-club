@@ -8,7 +8,7 @@ dotenv.config();
 import dbConfig from './Db/config.js';
 import User from './Db/register.js';  
 import Contact from './Db/contact.js';
-import Booking from './Db/booking.js';
+import Booking from "./Db/booking.js";
 
 const app = express();
 const jwtKey = process.env.JWT_KEY || "secretKey";
